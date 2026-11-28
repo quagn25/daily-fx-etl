@@ -12,7 +12,7 @@ Xây dựng một pipeline ETL (Extract - Transform - Load) nhỏ gọn, đáng 
 ---
 
 ## Tech Stack
-- **Ngôn ngữ**: Python 3.10+
+- **Ngôn ngữ**: Anaconda 
 - **Thư viện chính**:
   - Tiêu chuẩn (Standard Library): `sqlite3` (lưu trữ), `urllib.request` / `urllib.error` (HTTP client), `json` (parse API), `argparse` (CLI), `logging` (ghi nhật ký), `datetime` (xử lý ngày giờ), `unittest` (kiểm thử tự động).
   - *Ghi chú thiết kế*: Pipeline ưu tiên **Zero-External-Dependencies** (chỉ dùng Python Standard Library) để có thể chạy ngay trên bất kỳ máy nào (Windows/Linux/WSL) mà không bắt buộc cài đặt package ngoài. Đồng thời vẫn hỗ trợ chạy với `pytest` nếu môi trường có sẵn.
