@@ -1,0 +1,40 @@
+name: Daily FX ETL Pipeline
+
+on:
+  schedule:
+    # Chạy mỗi ngày lúc 01:00 UTC (tương đương 08:00 AM giờ Việt Nam UTC+7)
+    - cron: '0 1 * * *'
+  workflow_dispatch: # Cho phép kích hoạt thủ công từ giao diện GitHub
+
+jobs:
+  run-etl:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Tests
+        run: |
+          python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Fetch FX Rates
+        run: |
+          python -m fx_etl.cli fetch
+
+      - name: Generate Comparison Report
+        run: |
+          python -m fx_etl.cli report
+
+      - name: Commit and Push DB (Optional Artifact)
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data/fx_rates.db || true
+          git commit -m "chore(data): auto-update daily fx rates [skip ci]" || echo "No changes to commit"
+          git push || echo "No remote configured or push rejected"
